@@ -1,0 +1,16 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-02T01:39:02+0530",
+ "files": {
+  "PROTOCOL.md": "c1e8471462926b205214fad55f79b26ef5098bb9e8dd4071c94ed81093795b31",
+  "environment/pyproject.toml": "ebb9ece4d0cdac5cb2171fa08f66f2d142aa39b766eb6ec0fe2fbc3aec18f6dc",
+  "environment/uv.lock": "f308d86fe5d5423566fb7fae9238cbc59c1fa933ae65a4035e0dd7af488561fc",
+  "scripts/_common.py": "dd861a75b8f3ca480447df16fc4869380b17d47f58bcc4e7840657cdbc99eefe",
+  "scripts/analyze_extension.py": "58ecdc22142d0efda273aa601e3783bf0be07c54e32cd6009b775fa70b8c8475",
+  "scripts/run_extension.py": "7b0ece2a30b649ca04c3013befc3654e10ed1394f5d6b4da5bbdd67b4b0b5f85",
+  "scripts/with_receipt.py": "b72571496e843b4306a3a01deb523c3613e51e3a5ebb12cc740d763ab17b0fc1",
+  "src/sharq_coalitions.py": "891cb084413661659c825fb68cc2b5de761640028a54ac86d9229adf13a6b38b",
+  "tests/test_coalitions.py": "639bc5e6c596bbba4dda914262c7e61c2724c0d91403c74a87d2c56c2b39b9de",
+  "tests/test_runner_guard.py": "073e6665ebbce38b6a9e76e70189207e2ef3a16e18c2fe402d627ddc02cbe545"
+ }
+}

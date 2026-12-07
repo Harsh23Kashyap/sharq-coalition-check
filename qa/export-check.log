@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/case-record-bins4-sample10000-support0.15-lift0.05.json"
+exit 0
+export check PASS (case-record-bins4-sample10000-support0.15-lift0.05.json)
+

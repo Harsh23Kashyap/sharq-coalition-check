@@ -1,0 +1,789 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "PROTOCOL.md": "c1e8471462926b205214fad55f79b26ef5098bb9e8dd4071c94ed81093795b31",
+  "results/extension/bins4-sample10000-support0.15-lift0.05.json": "fc32c3a4bcbbcd544e6fb6d296b22f4ee233da4d36134ebfa456363bdaef2372",
+  "results/extension/bins4-sample10000-support0.1-lift0.05.json": "0c46c04dc51ac54f5aae1a44bdfd32512597ef9c3bfcb226f9ab3e32e21555e4",
+  "results/extension/bins4-sample2000-support0.05-lift0.05.json": "aa7a28fb191557209081b34adb719550ee428e1ab6ec141bc8dbed6304ec863d",
+  "results/extension/bins3-sample10000-support0.05-lift0.05.json": "6b902f7f7883356477984db881442c1f87a82a08ae2cf7f1c41f01bb583846a1",
+  "results/extension/bins4-sample10000-support0.05-lift0.2.json": "75d1aced11524baa3ac372a61e09d3ff577e0482fc1dd9a47caaf7da9fda1b84",
+  "results/extension/bins4-sample10000-support0.05-lift0.05.json": "e95503d2dc140847fca8940facb0572790159b07cccfadffccdfb769d788d5a6",
+  "results/extension-summary.json": "02e300c7259377226a981388310ee55660e3011f0855d25da4a2816dcc3da815",
+  "results/extension/progress.jsonl": "8b77b05c4c2d5451b3d665c0030869b994413795a6685cd2c6c4096a1637d5ca",
+  "results/extension/receipt-0.json.gz": "b6724cdfc7cb7319bcd421c72202566671b379f97e2b91af032d59289d3f2af8",
+  "results/extension/receipt-1.json.gz": "7737864dde1e3cf5d2e684c56cb1c46a92675cd2bd4d6723864bd7b6510669aa",
+  "results/extension/receipt-2.json.gz": "bbc7872dcdf90e4f25936ff9db4dbfd32268f37b1a7217d4a93312b0a1090361",
+  "results/extension/receipt-3.json.gz": "3ee0923d9e76e20ea1e488aa8200db8d107d1e8f3187630f75a2610230c31377",
+  "results/extension/receipt-4.json.gz": "1859cd8e3c8c4d8325ec9c7e94d4ae16d2bb9dafcce993fad4b073b9fe02e198",
+  "results/extension/receipt-5.json.gz": "65df56260166cddf62640c91fc07f76d5095152ac94c09b5fb10ddfb41686d59",
+  "FEASIBILITY.md": "7481421166e0c1cc7b6a2aad1cb6101f3267c02dfd3d4ae9de14ec6c0e9542f7",
+  "results/freeze.json": "0a94b99b39a57434c98433c5a3e6c31737df9f0113d09e7677ef71f574d5691c"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "PROTOCOL lists 6 cohort rule sets",
+   "ok": true,
+   "detail": "bins4-sample10000-support0.15-lift0.05, bins4-sample10000-support0.1-lift0.05, bins4-sample2000-support0.05-lift0.05, bins3-sample10000-support0.05-lift0.05, bins4-sample10000-support0.05-lift0.2, bins4-sample10000-support0.05-lift0.05"
+  },
+  {
+   "name": "split: development slice is not in the cohort",
+   "ok": true,
+   "detail": "bins4-sample10000-support0.2-lift0.05"
+  },
+  {
+   "name": "split: results/extension holds exactly the 6 cohort files",
+   "ok": true,
+   "detail": "bins3-sample10000-support0.05-lift0.05.json, bins4-sample10000-support0.05-lift0.05.json, bins4-sample10000-support0.05-lift0.2.json, bins4-sample10000-support0.1-lift0.05.json, bins4-sample10000-support0.15-lift0.05.json, bins4-sample2000-support0.05-lift0.05.json"
+  },
+  {
+   "name": "split: no held-out configuration was run",
+   "ok": true,
+   "detail": "bins5-, sample5000-, lift0.1, lift0.15"
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: config matches PROTOCOL cohort",
+   "ok": true,
+   "detail": "{\"bins\": 4, \"sample\": 10000, \"support\": 0.15, \"lift\": 0.05}"
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: element names unique",
+   "ok": true,
+   "detail": "15 of 15"
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: elements count equals per_element length",
+   "ok": true,
+   "detail": "15 vs 15"
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: naive equals prod over other attributes of (|E_a| + 1)",
+   "ok": true,
+   "detail": "15 of 15 match; 10 attributes"
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: counts equal within an attribute (sets built once per attribute)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: 0 < |C_min| <= |C*| <= naive for every element (C_min is a subset of C*)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: scores finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: mean_naive recomputed",
+   "ok": true,
+   "detail": "3024.0"
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: mean_c_star recomputed",
+   "ok": true,
+   "detail": "556.2"
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: mean_c_min recomputed",
+   "ok": true,
+   "detail": "449.06666666666666"
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: ratio_naive_to_c_star recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: ratio_c_star_to_c_min recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: elements_naive_above_c_star recomputed",
+   "ok": true,
+   "detail": "15 of 15"
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: max_relative_score_difference recomputed",
+   "ok": true,
+   "detail": "1.110e-16"
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: no zero C* score, so plain relative difference is defined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.15-lift0.05: plain relative difference |star-min|/|star| within 1e-9",
+   "ok": true,
+   "detail": "1.258e-16"
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: config matches PROTOCOL cohort",
+   "ok": true,
+   "detail": "{\"bins\": 4, \"sample\": 10000, \"support\": 0.1, \"lift\": 0.05}"
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: element names unique",
+   "ok": true,
+   "detail": "23 of 23"
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: elements count equals per_element length",
+   "ok": true,
+   "detail": "23 vs 23"
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: naive equals prod over other attributes of (|E_a| + 1)",
+   "ok": true,
+   "detail": "23 of 23 match; 11 attributes"
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: counts equal within an attribute (sets built once per attribute)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: 0 < |C_min| <= |C*| <= naive for every element (C_min is a subset of C*)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: scores finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: mean_naive recomputed",
+   "ok": true,
+   "detail": "35330.086956521736"
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: mean_c_star recomputed",
+   "ok": true,
+   "detail": "1097.8695652173913"
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: mean_c_min recomputed",
+   "ok": true,
+   "detail": "914.7826086956521"
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: ratio_naive_to_c_star recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: ratio_c_star_to_c_min recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: elements_naive_above_c_star recomputed",
+   "ok": true,
+   "detail": "23 of 23"
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: max_relative_score_difference recomputed",
+   "ok": true,
+   "detail": "1.821e-16"
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: no zero C* score, so plain relative difference is defined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.1-lift0.05: plain relative difference |star-min|/|star| within 1e-9",
+   "ok": true,
+   "detail": "1.885e-16"
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: config matches PROTOCOL cohort",
+   "ok": true,
+   "detail": "{\"bins\": 4, \"sample\": 2000, \"support\": 0.05, \"lift\": 0.05}"
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: element names unique",
+   "ok": true,
+   "detail": "32 of 32"
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: elements count equals per_element length",
+   "ok": true,
+   "detail": "32 vs 32"
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: naive equals prod over other attributes of (|E_a| + 1)",
+   "ok": true,
+   "detail": "32 of 32 match; 11 attributes"
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: counts equal within an attribute (sets built once per attribute)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: 0 < |C_min| <= |C*| <= naive for every element (C_min is a subset of C*)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: scores finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: mean_naive recomputed",
+   "ok": true,
+   "detail": "298944.0"
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: mean_c_star recomputed",
+   "ok": true,
+   "detail": "3087.125"
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: mean_c_min recomputed",
+   "ok": true,
+   "detail": "2684.65625"
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: ratio_naive_to_c_star recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: ratio_c_star_to_c_min recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: elements_naive_above_c_star recomputed",
+   "ok": true,
+   "detail": "32 of 32"
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: max_relative_score_difference recomputed",
+   "ok": true,
+   "detail": "1.110e-16"
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: no zero C* score, so plain relative difference is defined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample2000-support0.05-lift0.05: plain relative difference |star-min|/|star| within 1e-9",
+   "ok": true,
+   "detail": "5.413e-16"
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: config matches PROTOCOL cohort",
+   "ok": true,
+   "detail": "{\"bins\": 3, \"sample\": 10000, \"support\": 0.05, \"lift\": 0.05}"
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: element names unique",
+   "ok": true,
+   "detail": "31 of 31"
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: elements count equals per_element length",
+   "ok": true,
+   "detail": "31 vs 31"
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: naive equals prod over other attributes of (|E_a| + 1)",
+   "ok": true,
+   "detail": "31 of 31 match; 12 attributes"
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: counts equal within an attribute (sets built once per attribute)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: 0 < |C_min| <= |C*| <= naive for every element (C_min is a subset of C*)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: scores finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: mean_naive recomputed",
+   "ok": true,
+   "detail": "362211.0967741936"
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: mean_c_star recomputed",
+   "ok": true,
+   "detail": "6496.451612903225"
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: mean_c_min recomputed",
+   "ok": true,
+   "detail": "5866.4838709677415"
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: ratio_naive_to_c_star recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: ratio_c_star_to_c_min recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: elements_naive_above_c_star recomputed",
+   "ok": true,
+   "detail": "31 of 31"
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: max_relative_score_difference recomputed",
+   "ok": true,
+   "detail": "5.551e-17"
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: no zero C* score, so plain relative difference is defined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins3-sample10000-support0.05-lift0.05: plain relative difference |star-min|/|star| within 1e-9",
+   "ok": true,
+   "detail": "3.181e-15"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: config matches PROTOCOL cohort",
+   "ok": true,
+   "detail": "{\"bins\": 4, \"sample\": 10000, \"support\": 0.05, \"lift\": 0.2}"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: element names unique",
+   "ok": true,
+   "detail": "31 of 31"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: elements count equals per_element length",
+   "ok": true,
+   "detail": "31 vs 31"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: naive equals prod over other attributes of (|E_a| + 1)",
+   "ok": true,
+   "detail": "31 of 31 match; 11 attributes"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: counts equal within an attribute (sets built once per attribute)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: 0 < |C_min| <= |C*| <= naive for every element (C_min is a subset of C*)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: scores finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: mean_naive recomputed",
+   "ok": true,
+   "detail": "228932.12903225806"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: mean_c_star recomputed",
+   "ok": true,
+   "detail": "2747.548387096774"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: mean_c_min recomputed",
+   "ok": true,
+   "detail": "1886.225806451613"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: ratio_naive_to_c_star recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: ratio_c_star_to_c_min recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: elements_naive_above_c_star recomputed",
+   "ok": true,
+   "detail": "31 of 31"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: max_relative_score_difference recomputed",
+   "ok": true,
+   "detail": "5.551e-17"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: no zero C* score, so plain relative difference is defined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.2: plain relative difference |star-min|/|star| within 1e-9",
+   "ok": true,
+   "detail": "7.101e-16"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: config matches PROTOCOL cohort",
+   "ok": true,
+   "detail": "{\"bins\": 4, \"sample\": 10000, \"support\": 0.05, \"lift\": 0.05}"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: element names unique",
+   "ok": true,
+   "detail": "32 of 32"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: elements count equals per_element length",
+   "ok": true,
+   "detail": "32 vs 32"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: naive equals prod over other attributes of (|E_a| + 1)",
+   "ok": true,
+   "detail": "32 of 32 match; 11 attributes"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: counts equal within an attribute (sets built once per attribute)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: 0 < |C_min| <= |C*| <= naive for every element (C_min is a subset of C*)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: scores finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: mean_naive recomputed",
+   "ok": true,
+   "detail": "298944.0"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: mean_c_star recomputed",
+   "ok": true,
+   "detail": "3019.0"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: mean_c_min recomputed",
+   "ok": true,
+   "detail": "2666.65625"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: ratio_naive_to_c_star recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: ratio_c_star_to_c_min recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: elements_naive_above_c_star recomputed",
+   "ok": true,
+   "detail": "32 of 32"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: max_relative_score_difference recomputed",
+   "ok": true,
+   "detail": "2.776e-17"
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: no zero C* score, so plain relative difference is defined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bins4-sample10000-support0.05-lift0.05: plain relative difference |star-min|/|star| within 1e-9",
+   "ok": true,
+   "detail": "5.159e-15"
+  },
+  {
+   "name": "progress order matches PROTOCOL run order",
+   "ok": true,
+   "detail": "bins4-sample10000-support0.15-lift0.05 > bins4-sample10000-support0.1-lift0.05 > bins4-sample2000-support0.05-lift0.05 > bins3-sample10000-support0.05-lift0.05 > bins4-sample10000-support0.05-lift0.2 > bins4-sample10000-support0.05-lift0.05"
+  },
+  {
+   "name": "progress has one done line per rule set, in order",
+   "ok": true,
+   "detail": "12 lines"
+  },
+  {
+   "name": "rule counts agree between progress log and outputs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary lists the same 6 rule sets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary endpoint q = 1 - mean|C_min|/mean|C*| recomputed per rule set",
+   "ok": true,
+   "detail": "bins4-sample10000-support0.15-lift0.05 0.192617; bins4-sample10000-support0.1-lift0.05 0.166766; bins4-sample2000-support0.05-lift0.05 0.130370; bins3-sample10000-support0.05-lift0.05 0.096971; bins4-sample10000-support0.05-lift0.2 0.313488; bins4-sample10000-support0.05-lift0.05 0.116709"
+  },
+  {
+   "name": "median q recomputed",
+   "ok": true,
+   "detail": "0.148568"
+  },
+  {
+   "name": "overall max relative score difference recomputed",
+   "ok": true,
+   "detail": "1.821e-16"
+  },
+  {
+   "name": "mechanism check recomputed (q at lift 0.2 above q at lift 0.05)",
+   "ok": true,
+   "detail": "0.313488 vs 0.116709"
+  },
+  {
+   "name": "naive above |C*| for every element recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ratio >= 10 on rule sets with 21+ elements recomputed",
+   "ok": true,
+   "detail": "5 of 5"
+  },
+  {
+   "name": "decision recomputed with the PROTOCOL rule order",
+   "ok": true,
+   "detail": "recomputed inconclusive, reported inconclusive"
+  },
+  {
+   "name": "receipt-0: exit 0, no timeout",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt-0: input hashes equal FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt-1: exit 0, no timeout",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt-1: input hashes equal FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt-2: exit 0, no timeout",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt-2: input hashes equal FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt-3: exit 0, no timeout",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt-3: input hashes equal FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt-4: exit 0, no timeout",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt-4: input hashes equal FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt-5: exit 0, no timeout",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt-5: input hashes equal FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash: cached adult.data and adult.test equal FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash: every sealed file still matches results/freeze.json",
+   "ok": true,
+   "detail": "10 of 10"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two rule sets in the progress log",
+   "rejected": true,
+   "failed_checks": [
+    "progress order matches PROTOCOL run order"
+   ]
+  },
+  {
+   "name": "reorder: reverse the c_star column against its elements",
+   "rejected": true,
+   "failed_checks": [
+    "bins4-sample10000-support0.15-lift0.05: counts equal within an attribute (sets built once per attribute)",
+    "bins4-sample10000-support0.15-lift0.05: 0 < |C_min| <= |C*| <= naive for every element (C_min is a subset of C*)"
+   ]
+  },
+  {
+   "name": "reorder: swap two rule sets' q values in the summary",
+   "rejected": true,
+   "failed_checks": [
+    "primary endpoint q = 1 - mean|C_min|/mean|C*| recomputed per rule set"
+   ]
+  },
+  {
+   "name": "score change: one C_min score moved by 1e-6 relative",
+   "rejected": true,
+   "failed_checks": [
+    "bins4-sample10000-support0.15-lift0.05: max_relative_score_difference recomputed",
+    "bins4-sample10000-support0.15-lift0.05: plain relative difference |star-min|/|star| within 1e-9",
+    "overall max relative score difference recomputed",
+    "decision recomputed with the PROTOCOL rule order"
+   ]
+  },
+  {
+   "name": "score change: one |C_min| count plus 1",
+   "rejected": true,
+   "failed_checks": [
+    "bins4-sample10000-support0.15-lift0.05: mean_c_min recomputed",
+    "bins4-sample10000-support0.15-lift0.05: ratio_c_star_to_c_min recomputed",
+    "primary endpoint q = 1 - mean|C_min|/mean|C*| recomputed per rule set"
+   ]
+  },
+  {
+   "name": "score change: one reported q set to 0.1001",
+   "rejected": true,
+   "failed_checks": [
+    "primary endpoint q = 1 - mean|C_min|/mean|C*| recomputed per rule set"
+   ]
+  },
+  {
+   "name": "membership change: drop one element from a rule set",
+   "rejected": true,
+   "failed_checks": [
+    "bins4-sample10000-support0.15-lift0.05: elements count equals per_element length",
+    "bins4-sample10000-support0.15-lift0.05: naive equals prod over other attributes of (|E_a| + 1)",
+    "bins4-sample10000-support0.15-lift0.05: mean_naive recomputed",
+    "bins4-sample10000-support0.15-lift0.05: mean_c_star recomputed"
+   ]
+  },
+  {
+   "name": "membership change: add a held-out configuration file",
+   "rejected": true,
+   "failed_checks": [
+    "split: results/extension holds exactly the 6 cohort files",
+    "split: no held-out configuration was run"
+   ]
+  },
+  {
+   "name": "membership change: drop a rule set from the summary",
+   "rejected": true,
+   "failed_checks": [
+    "summary lists the same 6 rule sets",
+    "primary endpoint q = 1 - mean|C_min|/mean|C*| recomputed per rule set"
+   ]
+  },
+  {
+   "name": "label flip: decision relabelled supported",
+   "rejected": true,
+   "failed_checks": [
+    "decision recomputed with the PROTOCOL rule order"
+   ]
+  },
+  {
+   "name": "label flip: mechanism check relabelled false",
+   "rejected": true,
+   "failed_checks": [
+    "mechanism check recomputed (q at lift 0.2 above q at lift 0.05)"
+   ]
+  },
+  {
+   "name": "label flip: one element relabelled to another attribute",
+   "rejected": true,
+   "failed_checks": [
+    "bins4-sample10000-support0.15-lift0.05: naive equals prod over other attributes of (|E_a| + 1)",
+    "bins4-sample10000-support0.15-lift0.05: counts equal within an attribute (sets built once per attribute)"
+   ]
+  },
+  {
+   "name": "label flip: config lift relabelled 0.2",
+   "rejected": true,
+   "failed_checks": [
+    "bins4-sample10000-support0.15-lift0.05: config matches PROTOCOL cohort"
+   ]
+  },
+  {
+   "name": "hash change: adult.data digest altered",
+   "rejected": true,
+   "failed_checks": [
+    "hash: cached adult.data and adult.test equal FEASIBILITY.md"
+   ]
+  },
+  {
+   "name": "hash change: one sealed file digest altered",
+   "rejected": true,
+   "failed_checks": [
+    "hash: every sealed file still matches results/freeze.json"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "removed_share_per_rule_set": {
+    "bins4-sample10000-support0.15-lift0.05": 0.19261656478484968,
+    "bins4-sample10000-support0.1-lift0.05": 0.1667656726466279,
+    "bins4-sample2000-support0.05-lift0.05": 0.130370085435478,
+    "bins3-sample10000-support0.05-lift0.05": 0.09697105119420035,
+    "bins4-sample10000-support0.05-lift0.2": 0.31348768403503413,
+    "bins4-sample10000-support0.05-lift0.05": 0.11670876117919837
+   },
+   "rule_sets_at_or_above_0.10": 5,
+   "rule_sets": 6,
+   "median_removed_share": 0.14856787904105295
+  },
+  "max_relative_score_difference": 1.8208167901375307e-16,
+  "elements_total": 164,
+  "mechanism_check": true,
+  "decision": "inconclusive"
+ },
+ "scope": "recomputes from the per-element arrays; |C*|, |C_min| and the scores are not re-derived from mined rules here (the clean rerun covers that path)"
+}

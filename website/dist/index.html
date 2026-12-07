@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Fewer coalitions, same scores: a check of SHARQ on UCI Adult</title>
+  <meta name="description" content="An independent study of SHARQ: a reproduction of its coalition pruning on UCI Adult and a test of a smaller coalition set, with a rule set inspector.">
+  <script type="module" crossorigin src="/sharq-coalition-check/assets/main-9W7rXbUB.js"></script>
+  <link rel="stylesheet" crossorigin href="/sharq-coalition-check/assets/main-gwj7adsg.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="masthead-line">An independent study of SHARQ, SIGMOD 2025</p>
+  </header>
+  <main id="main">
+    <section class="opening" aria-labelledby="question">
+      <div class="opening-text">
+        <h1 id="question">Does SHARQ need every coalition in C* to score an element exactly?</h1>
+        <div class="lede">
+          <h2 class="kicker">What the paper showed</h2>
+          <p>SHARQ (Ben-Efraim, Davidson and Somech) gives each attribute and value pair in a mined rule set, such as <code>relationship_Husband</code>, a Shapley score. Its pruned coalition set C* gives the same scores from far fewer coalitions: on UCI Adult the paper reports 13.2 thousand per element in C* against 2.6 million naive (reported, not reproduced here).</p>
+          <h2 class="kicker">What we found on 6 UCI Adult rule sets</h2>
+          <p>Our smaller set, C_min, matched SHARQ* over C* within 1.82e-16 on 164 of 164 elements while holding 9.7% to 31.3% fewer coalitions per element. It missed the 10% target on 1 of 6 rule sets, so the sealed decision is inconclusive.</p>
+          <h2 class="kicker">Control on the same 6 rule sets</h2>
+          <p>The control is SHARQ* over C* on the same rules; the naive count is above |C*| for 164 of 164 elements.</p>
+        </div>
+        <p class="actions"><a class="button primary" href="#inspector">Inspect the 6 rule sets</a></p>
+      </div>
+      <aside class="printout saved" aria-labelledby="saved-title">
+        <h2 id="saved-title">Saved rule set: bins 4, sample 10,000, support 0.15, lift 0.05</h2>
+        <dl class="listing">
+          <div><dt>Elements</dt><dd>15</dd></div>
+          <div><dt>Mean |C*| per element</dt><dd>556</dd></div>
+          <div><dt>Mean |C_min| per element</dt><dd>449</dd></div>
+          <div class="marked"><dt>Removed share q</dt><dd>0.193</dd></div>
+        </dl>
+        <p class="note">Actual local execution; claims C2 and C8.</p>
+      </aside>
+    </section>
+
+    <details class="part" id="paper">
+      <summary><h2>The paper: SHARQ on UCI Adult, as reported in Section 5.2 and Figure 4a</h2></summary>
+      <div class="part-body">
+        <h3>What it set out to do</h3>
+        <p>SHARQ sets out to explain which elements make a mined rule set interesting, with exact Shapley scores, computed over far fewer coalitions than the naive method needs. The authors released one Adult rule set of 71,390 rules.</p>
+        <h3>Its method in plain terms</h3>
+        <ol class="steps">
+          <li>Mine association rules from a sampled table with binned numeric columns, using Apriori.</li>
+          <li>Score each rule by IS, the square root of support times lift. The utility of a coalition S is the highest IS among the rules whose element set is exactly S, and 0 when there is none.</li>
+          <li>An element's score is its Shapley value under that utility. The naive count of coalitions is a product over attributes. SHARQ* keeps only the coalitions that are a rule's element set, or that set minus one element, without the element's attribute. That set is C*, and the paper proves it gives the same scores.</li>
+        </ol>
+        <h3>Reported result on UCI Adult</h3>
+        <p>On Adult rule sets with 21 to 34 elements (Table 5), 2.6 million naive coalitions against 13.2 thousand in C* per element on average, a ratio of 197. These magnitudes are the paper's; our rule sets are smaller and did not reproduce them.</p>
+      </div>
+    </details>
+
+    <details class="part" id="reproduction">
+      <summary><h2>Our reproduction of C*: ordering and exactness held</h2></summary>
+      <div class="part-body">
+        <h3>Released-output replay: first 2,000 of 71,390 released rules</h3>
+        <p>On 839 element sets with 34 elements, our C* sets equal the released code's sets on 12 of 12 attributes, with 11,249 coalitions on each side. The released scores use a Stirling approximation of the weights; against them our exact scores give Kendall tau 0.9964 over 34 elements and the same top 5. Evidence label: released-output replay.</p>
+        <h3>Development slice: bins 4, sample 10,000, support 0.2, lift 0.05</h3>
+        <p>2,690 rules and 14 elements. The naive count is above |C*| for 14 of 14 elements, and SHARQ over C* matches full enumeration within 1.3e-15 relative on 14 of 14 elements. Mean naive count over mean |C*| is 6.0 (2,098 against 349), below the stated floor of 10; this slice has 14 elements against 21 to 34 in Table 5. Evidence label: actual local execution.</p>
+        <h3>How close we came to Section 5.2</h3>
+        <p>The ordering (naive count above C*) and the exactness of C* held. The Section 5.2 and Figure 4a magnitudes (mean naive count 2.6 million, mean |C*| 13.2 thousand, ratio 197) are not claimed as reproduced, because our rule sets have fewer elements.</p>
+      </div>
+    </details>
+
+    <details class="part" id="extension">
+      <summary><h2>Our extension: C_min against C* on 6 UCI Adult rule sets</h2></summary>
+      <div class="part-body">
+        <h3>What C_min drops</h3>
+        <p>For each rule without the element's attribute, C* also keeps every one-element-removed subset of that rule. C_min keeps only the element sets of rules without that attribute, plus the element sets of rules with it after its element is removed. The protocol was sealed before the run: the target was a removed share of at least 0.10 on all 6 rule sets, with no score moving by more than 1e-9 relative.</p>
+        <h3>Result on the 6 rule sets</h3>
+        <ul class="facts">
+          <li>The removed share q = 1 - mean |C_min| / mean |C*| reached the 0.10 target on 5 of 6 rule sets. The median is 0.149.</li>
+          <li>Decision under the sealed rule: inconclusive. The bins 3 rule set missed at 0.0970; a tie needed a median below 0.05.</li>
+          <li>No score moved. Over 164 elements, SHARQ over C_min equals SHARQ over C* within 1.82e-16 by the sealed measure, against a 1e-9 tolerance. The plain relative difference is at most 5.2e-15.</li>
+          <li>Mechanism check, outside the decision: q at lift threshold 0.2 (0.313) is above q at 0.05 (0.117).</li>
+        </ul>
+        <h3>Control on the same 6 rule sets: SHARQ* over C*</h3>
+        <ul class="facts">
+          <li>Mean |C*| per element ran from 556 (15 elements, support 0.15) to 6,496 (31 elements, bins 3); mean |C_min| on the same two rule sets was 449 and 5,866.</li>
+          <li>The naive product count is above |C*| for 164 of 164 elements in 6 of 6 rule sets.</li>
+          <li>Mean naive count over mean |C*| is at least 10 on 5 of 5 rule sets with 21 or more elements (32.2 to 99.0); the 15-element rule set gives 5.44.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="part" id="inspector" open>
+      <summary><h2>Rule set inspector: the 6 sealed UCI Adult rule sets</h2></summary>
+      <div class="part-body">
+        <p class="intro">Pick a rule set, compare it with a second one, and download a case record that a bundled checker verifies.</p>
+        <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+        <div id="error" class="error" hidden>
+          <p>The saved results could not be loaded, so the inspector is empty. The rest of this page does not depend on them.</p>
+          <button id="retry" class="button" type="button">Retry</button>
+        </div>
+        <div id="app" hidden></div>
+      </div>
+    </details>
+
+    <details class="part" id="evidence">
+      <summary><h2>Evidence checks on the 6 rule sets</h2></summary>
+      <div class="part-body">
+        <ul class="facts">
+          <li>Separately implemented local validation: 125 of 125 checks passed and 15 of 15 planted corruptions were rejected. It recomputed the same 6 q values, the median 0.149 and the decision.</li>
+          <li>Clean rerun: 1,132 fields matched with 0 differences and 24 timing fields excluded. Of 328 scores, 10 are bit-identical and the largest relative gap is 5.7e-14 against the 1e-9 tolerance, so the rerun matched within tolerance, not bit for bit.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="part" id="methods">
+      <summary><h2>Methods and limits of this study</h2></summary>
+      <div class="part-body">
+        <h3>Scope and cohort</h3>
+        <ul class="facts">
+          <li>The study covers one dataset (UCI Adult), the IS score with max aggregation and the single-element setting. Exactness is checked numerically on 164 elements; there is no general proof that C_min is exact.</li>
+          <li>The cohort of 6 is the smallest that clears the protocol's precision floor of 0.6 (lower bound 0.607), but that bound applies only when all 6 pass; with 5 of 6 passing, no claim is made about the generator's other configurations.</li>
+          <li>Scoring times are one run each (C* 0.02 to 0.74 s, C_min 0.02 to 0.54 s per rule set), not a timing study.</li>
+        </ul>
+        <h3>Setup differences from the paper</h3>
+        <p>We ran Python 3.12.13 and efficient-apriori 2.0.6 on an Apple silicon laptop; the paper used Python 3.10 on a Windows i7. Dropping rows with '?' in occupation or workclass kept 9,422 of 10,000 and 1,879 of 2,000 sampled rows.</p>
+        <h3>Running example in Tables 2 and 3, under our reading of R_S</h3>
+        <p>Taking R_S as the rules whose element set is exactly S, the six running-example elements score e1 = -0.53, e2 = 0.53, e3 = e4 = 3.45 and e5 = e6 = 4.67, where the paper prints -0.6, -0.05, -0.05, -0.05, 4.6 and 4.6. The Table 3 IS column equals support times lift without the square root (r1: 0.2 times 5.25 = 1.05). The authors' setup for the example may differ from our reading. It does not affect the C_min against C* comparison, which uses one utility and one weight function for both sets.</p>
+        <h3>Not run</h3>
+        <p>We did not run the 4 held-out generator configurations (bins 5; sample 5,000; lift 0.1; lift 0.15), a rerun of the baseline development slice, the multi-element Algorithm 2, other datasets, other aggregations or any timing study.</p>
+      </div>
+    </details>
+
+    <details class="part" id="sources">
+      <summary><h2>Sources and licenses</h2></summary>
+      <div class="part-body">
+        <ul class="facts">
+          <li>Paper: <a href="https://arxiv.org/abs/2412.18522v1">SHARQ: Explainability Framework for Association Rules on Relational Data</a>, Hadar Ben-Efraim, Susan B. Davidson and Amit Somech, arXiv 2412.18522v1 under CC BY 4.0; <a href="https://doi.org/10.1145/3709726">published version</a> in Proceedings of the ACM on Management of Data (SIGMOD 2025).</li>
+          <li>Data: <a href="https://archive.ics.uci.edu/dataset/2/adult">UCI Adult</a>, Barry Becker and Ronny Kohavi, CC BY 4.0.</li>
+          <li>Software: <a href="https://pypi.org/project/efficient-apriori/">efficient-apriori</a> 2.0.6, MIT license.</li>
+          <li>The <a href="https://github.com/analysis-bots/SHARQ">authors' released code</a> has no license file. It was read and used only for a local replay; the code in this study is a separate reimplementation.</li>
+          <li>Interface review followed <a href="https://heydamir.design/unslop">Unslop</a> by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </div>
+    </details>
+  </main>
+  <footer class="colophon">
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of SHARQ: Explainability Framework for Association Rules on Relational Data (Ben-Efraim, Davidson and Somech, SIGMOD 2025); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/sharq-coalition-check">Source and supplied research evidence</a></p></body>
+</html>

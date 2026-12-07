@@ -1,0 +1,41 @@
+{
+ "ran": true,
+ "label": "actual local execution",
+ "command": "for i in 0 1 2 3 4 5: cd <repo>/toolkit && python3 -m prt heavy -- <pkg>/environment/.venv/bin/python <pkg>/scripts/with_receipt.py <pkg>/results/extension/receipt-$i.json.gz <adult>/adult.data <adult>/adult.test -- <pkg>/environment/.venv/bin/python <pkg>/scripts/run_extension.py $i; then <pkg>/environment/.venv/bin/python <pkg>/scripts/analyze_extension.py",
+ "paths": {"<repo>": "professor-research root", "<pkg>": "this package directory", "<adult>": "<repo>/cache/datasets/uci-adult"},
+ "started": "2026-12-02T01:43:02+0530",
+ "finished": "2026-12-02T01:43:43+0530",
+ "exit_code": 0,
+ "exit_codes": {"run_extension 0 to 5": [0, 0, 0, 0, 0, 0], "analyze_extension": 0},
+ "seal_check": "PASS seal before the first run and after the last",
+ "outputs": [
+  "results/extension/bins4-sample10000-support0.15-lift0.05.json",
+  "results/extension/bins4-sample10000-support0.1-lift0.05.json",
+  "results/extension/bins4-sample2000-support0.05-lift0.05.json",
+  "results/extension/bins3-sample10000-support0.05-lift0.05.json",
+  "results/extension/bins4-sample10000-support0.05-lift0.2.json",
+  "results/extension/bins4-sample10000-support0.05-lift0.05.json",
+  "results/extension/progress.jsonl",
+  "results/extension-summary.json"
+ ],
+ "receipts": 6,
+ "receipt_files": [
+  "results/extension/receipt-0.json.gz",
+  "results/extension/receipt-1.json.gz",
+  "results/extension/receipt-2.json.gz",
+  "results/extension/receipt-3.json.gz",
+  "results/extension/receipt-4.json.gz",
+  "results/extension/receipt-5.json.gz"
+ ],
+ "logs": [
+  "results/extension/run-0.log",
+  "results/extension/run-1.log",
+  "results/extension/run-2.log",
+  "results/extension/run-3.log",
+  "results/extension/run-4.log",
+  "results/extension/run-5.log",
+  "results/extension/analyze.log"
+ ],
+ "decision": "inconclusive: some rule sets below the 0.10 share",
+ "missed_target": "bins3-sample10000-support0.05-lift0.05 removed share 0.0970 against the 0.10 target; the other 5 of 6 rule sets cleared it (0.117 to 0.313)"
+}

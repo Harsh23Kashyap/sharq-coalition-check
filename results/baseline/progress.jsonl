@@ -1,0 +1,2 @@
+{"step": "mined", "rules": 2690, "seconds": 0.95}
+{"step": "done", "out": "results/baseline/bins4-sample10000-support0.2-lift0.05.json", "seconds": 1.02}

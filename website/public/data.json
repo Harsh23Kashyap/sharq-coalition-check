@@ -1,0 +1,533 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "The removed share q = 1 - mean |C_min| / mean |C*| reached the 0.10 target on 5 of 6 Adult rule sets.",
+   "display_values": [
+    "1",
+    "0.10",
+    "5",
+    "6"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-summary.json#/removed_share_per_rule_set",
+    "results/extension-validation.json#/recomputed/primary_endpoint/rule_sets_at_or_above_0.10"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Removed share per rule set: 0.193 (support 0.15), 0.167 (support 0.1), 0.130 (sample 2,000), 0.0970 (bins 3), 0.313 (lift 0.2) and 0.117 (bins 4, support 0.05, lift 0.05); the median is 0.149.",
+   "display_values": [
+    "0.193",
+    "0.15",
+    "0.167",
+    "0.1",
+    "0.130",
+    "2,000",
+    "0.0970",
+    "3",
+    "0.313",
+    "0.2",
+    "0.117",
+    "4",
+    "0.05",
+    "0.149"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-summary.json#/removed_share_per_rule_set",
+    "results/extension-summary.json#/median_removed_share"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Decision under the sealed rule: inconclusive. A supported result needed q of at least 0.10 on all 6 rule sets, and the bins 3 rule set missed at 0.0970; a tie needed a median below 0.05, and the median is 0.149.",
+   "display_values": [
+    "0.10",
+    "6",
+    "3",
+    "0.0970",
+    "0.05",
+    "0.149"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-summary.json#/decision",
+    "results/extension-validation.json#/recomputed/decision",
+    "PROTOCOL.md"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Per element, q on the bins 3 rule set runs from 0.041 to 0.146.",
+   "display_values": [
+    "3",
+    "0.041",
+    "0.146"
+   ],
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/extension/bins3-sample10000-support0.05-lift0.05.json#/per_element"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Over 164 elements in the 6 rule sets, SHARQ over C_min equals SHARQ over C* within 1.82e-16 by the sealed measure (difference over max(1, |score|)), against a 1e-9 tolerance.",
+   "display_values": [
+    "164",
+    "6",
+    "1.82e-16",
+    "1",
+    "1e-9"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-summary.json#/max_relative_score_difference",
+    "results/extension-validation.json#/recomputed/elements_total"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The plain relative difference is at most 5.2e-15, and no element has a C* score of zero.",
+   "display_values": [
+    "5.2e-15"
+   ],
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/extension-summary.json",
+    "CONTINUATION.md"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Mechanism check: q at lift threshold 0.2 (0.313) is above q at 0.05 (0.117).",
+   "display_values": [
+    "0.2",
+    "0.313",
+    "0.05",
+    "0.117"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-summary.json#/mechanism_check_lift_0.2_above_lift_0.05"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Control (SHARQ* over C*): mean |C*| per element ran from 556 (15 elements, support 0.15) to 6,496 (31 elements, bins 3); mean |C_min| on the same two rule sets was 449 and 5,866.",
+   "display_values": [
+    "556",
+    "15",
+    "0.15",
+    "6,496",
+    "31",
+    "3",
+    "449",
+    "5,866"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/bins4-sample10000-support0.15-lift0.05.json#/per_element",
+    "results/extension/bins3-sample10000-support0.05-lift0.05.json#/per_element"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "The naive product count is above |C*| for 164 of 164 elements in 6 of 6 rule sets.",
+   "display_values": [
+    "164",
+    "6"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-summary.json#/naive_above_c_star_all_elements",
+    "results/extension-validation.json#/checks"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Mean naive count over mean |C*| is at least 10 on 5 of 5 rule sets with 21 or more elements (32.2 to 99.0); the 15-element rule set gives 5.44.",
+   "display_values": [
+    "10",
+    "5",
+    "21",
+    "32.2",
+    "99.0",
+    "15",
+    "5.44"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-summary.json#/naive_to_c_star_ratio_at_least_10_where_21_plus_elements",
+    "results/extension/bins4-sample10000-support0.15-lift0.05.json#/per_element"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Released-output replay on the first 2,000 of 71,390 released rules (839 element sets, 34 elements): C* sets equal on 12 of 12 attributes, 11,249 coalitions on each side; against the released Stirling-approximated scores, Kendall tau 0.9964 over 34 elements with the same top 5.",
+   "display_values": [
+    "2,000",
+    "71,390",
+    "839",
+    "34",
+    "12",
+    "11,249",
+    "0.9964",
+    "5"
+   ],
+   "label": "released-output replay",
+   "evidence": [
+    "BASELINE_FIDELITY.md"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Development slice (bins 4, sample 10,000, support 0.2, lift 0.05): 2,690 rules and 14 elements; naive count above |C*| for 14 of 14 elements; SHARQ over C* matches full enumeration within 1.3e-15 relative on 14 of 14 elements.",
+   "display_values": [
+    "4",
+    "10,000",
+    "0.2",
+    "0.05",
+    "2,690",
+    "14",
+    "1.3e-15"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/bins4-sample10000-support0.2-lift0.05.json",
+    "BASELINE_FIDELITY.md"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "On the development slice, mean naive count over mean |C*| is 6.0 (2,098 against 349), below the stated floor of 10; that rule set has 14 elements over 10 attributes, against 21 to 34 elements in Table 5.",
+   "display_values": [
+    "6.0",
+    "2,098",
+    "349",
+    "10",
+    "14",
+    "21",
+    "34",
+    "5"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/baseline/bins4-sample10000-support0.2-lift0.05.json"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "The cohort of 6 is the smallest that clears the protocol's precision floor of 0.6 (lower bound 0.607), but that bound applies only when all 6 pass; with 5 of 6 passing, no claim is made about the generator's other configurations.",
+   "display_values": [
+    "6",
+    "0.6",
+    "0.607",
+    "5"
+   ],
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/discriminating-power.json"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "The Section 5.2 and Figure 4a magnitudes (mean naive count 2.6M, mean |C*| 13.2K, ratio 197) are not claimed as reproduced.",
+   "display_values": [
+    "5.2",
+    "4",
+    "2.6",
+    "13.2",
+    "197"
+   ],
+   "label": "unrun",
+   "evidence": [
+    "BASELINE_FIDELITY.md"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "Scoring times are one run each (C* 0.02 to 0.74 s, C_min 0.02 to 0.54 s per rule set), not a timing study.",
+   "display_values": [
+    "0.02",
+    "0.74",
+    "0.54"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/bins3-sample10000-support0.05-lift0.05.json#/seconds_scoring_c_star",
+    "results/extension/bins4-sample10000-support0.15-lift0.05.json#/seconds_scoring_c_min"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "Setup: Python 3.12.13 against the paper's 3.10, efficient-apriori 2.0.6, an Apple silicon laptop against a Windows i7; dropping rows with '?' in occupation or workclass kept 9,422 of 10,000 and 1,879 of 2,000 sampled rows.",
+   "display_values": [
+    "3.12.13",
+    "3.10",
+    "2.0.6",
+    "7",
+    "9,422",
+    "10,000",
+    "1,879",
+    "2,000"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "environment/pyproject.toml",
+    "results/extension/bins3-sample10000-support0.05-lift0.05.json#/rows_after_prep",
+    "results/extension/bins4-sample2000-support0.05-lift0.05.json#/rows_after_prep"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "Taking R_S as the rules whose element set is exactly S, the six running-example elements score e1 = -0.53, e2 = 0.53, e3 = e4 = 3.45 and e5 = e6 = 4.67, where the paper prints -0.6, -0.05, -0.05, -0.05, 4.6 and 4.6; the Table 3 IS column equals support times lift without the square root (r1: 0.2 times 5.25 = 1.05).",
+   "display_values": [
+    "1",
+    "0.53",
+    "2",
+    "3",
+    "4",
+    "3.45",
+    "5",
+    "6",
+    "4.67",
+    "0.6",
+    "0.05",
+    "4.6",
+    "0.2",
+    "5.25",
+    "1.05"
+   ],
+   "label": "authored diagnostic",
+   "evidence": [
+    "tests/test_coalitions.py",
+    "GAP.md"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "Separately implemented local validation: 125 of 125 checks passed and 15 of 15 planted corruptions were rejected; it recomputed the same 6 q values, the median 0.149 and the decision.",
+   "display_values": [
+    "125",
+    "15",
+    "6",
+    "0.149"
+   ],
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/corruption_tests"
+   ]
+  },
+  {
+   "id": "C20",
+   "text": "Clean rerun: 1,132 fields matched with 0 differences and 24 timing fields excluded; of 328 scores, 10 are bit-identical and the largest relative gap is 5.7e-14 against the 1e-9 tolerance, so the rerun matched within tolerance, not bit for bit.",
+   "display_values": [
+    "1,132",
+    "0",
+    "24",
+    "328",
+    "10",
+    "5.7e-14",
+    "1e-9"
+   ],
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/scores_bit_identical"
+   ]
+  },
+  {
+   "id": "C21",
+   "text": "Unrun: the 4 held-out generator configurations (bins 5; sample 5,000; lift 0.1; lift 0.15), a rerun of the baseline development slice, the multi-element Algorithm 2, other datasets, other aggregations, any timing study and a general proof that C_min is exact.",
+   "display_values": [
+    "4",
+    "5",
+    "5,000",
+    "0.1",
+    "0.15",
+    "2"
+   ],
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/rerun.json#/not_rerun"
+   ]
+  },
+  {
+   "id": "C22",
+   "text": "On 6 UCI Adult rule sets, SHARQ over C_min matched SHARQ* over C* within 1.82e-16 on 164 of 164 elements while holding 9.7% to 31.3% fewer coalitions per element, missing the 10% target on 1 of 6 rule sets.",
+   "display_values": [
+    "6",
+    "1.82e-16",
+    "164",
+    "9.7",
+    "31.3",
+    "10",
+    "1"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-summary.json",
+    "results/extension-validation.json#/recomputed"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "key": "bins4-sample10000-support0.15-lift0.05",
+   "title": "Support 0.15",
+   "config": {
+    "bins": 4,
+    "sample": 10000,
+    "support": 0.15,
+    "lift": 0.05
+   },
+   "q": 0.19261656478484968,
+   "q_display": "0.193",
+   "meets_target": true,
+   "claim_ids": [
+    "C2",
+    "C3",
+    "C5",
+    "C19",
+    "C20",
+    "C8",
+    "C10",
+    "C17"
+   ],
+   "evidence_file": "results/extension/bins4-sample10000-support0.15-lift0.05.json",
+   "evidence_sha256": "fc32c3a4bcbbcd544e6fb6d296b22f4ee233da4d36134ebfa456363bdaef2372"
+  },
+  {
+   "key": "bins4-sample10000-support0.1-lift0.05",
+   "title": "Support 0.1",
+   "config": {
+    "bins": 4,
+    "sample": 10000,
+    "support": 0.1,
+    "lift": 0.05
+   },
+   "q": 0.1667656726466279,
+   "q_display": "0.167",
+   "meets_target": true,
+   "claim_ids": [
+    "C2",
+    "C3",
+    "C5",
+    "C19",
+    "C20",
+    "C17"
+   ],
+   "evidence_file": "results/extension/bins4-sample10000-support0.1-lift0.05.json",
+   "evidence_sha256": "0c46c04dc51ac54f5aae1a44bdfd32512597ef9c3bfcb226f9ab3e32e21555e4"
+  },
+  {
+   "key": "bins4-sample2000-support0.05-lift0.05",
+   "title": "Sample 2,000",
+   "config": {
+    "bins": 4,
+    "sample": 2000,
+    "support": 0.05,
+    "lift": 0.05
+   },
+   "q": 0.130370085435478,
+   "q_display": "0.130",
+   "meets_target": true,
+   "claim_ids": [
+    "C2",
+    "C3",
+    "C5",
+    "C19",
+    "C20",
+    "C17"
+   ],
+   "evidence_file": "results/extension/bins4-sample2000-support0.05-lift0.05.json",
+   "evidence_sha256": "aa7a28fb191557209081b34adb719550ee428e1ab6ec141bc8dbed6304ec863d"
+  },
+  {
+   "key": "bins3-sample10000-support0.05-lift0.05",
+   "title": "Bins 3",
+   "config": {
+    "bins": 3,
+    "sample": 10000,
+    "support": 0.05,
+    "lift": 0.05
+   },
+   "q": 0.09697105119420035,
+   "q_display": "0.0970",
+   "meets_target": false,
+   "claim_ids": [
+    "C2",
+    "C3",
+    "C5",
+    "C19",
+    "C20",
+    "C8",
+    "C4",
+    "C17"
+   ],
+   "evidence_file": "results/extension/bins3-sample10000-support0.05-lift0.05.json",
+   "evidence_sha256": "6b902f7f7883356477984db881442c1f87a82a08ae2cf7f1c41f01bb583846a1"
+  },
+  {
+   "key": "bins4-sample10000-support0.05-lift0.2",
+   "title": "Lift 0.2",
+   "config": {
+    "bins": 4,
+    "sample": 10000,
+    "support": 0.05,
+    "lift": 0.2
+   },
+   "q": 0.31348768403503413,
+   "q_display": "0.313",
+   "meets_target": true,
+   "claim_ids": [
+    "C2",
+    "C3",
+    "C5",
+    "C19",
+    "C20",
+    "C7",
+    "C17"
+   ],
+   "evidence_file": "results/extension/bins4-sample10000-support0.05-lift0.2.json",
+   "evidence_sha256": "75d1aced11524baa3ac372a61e09d3ff577e0482fc1dd9a47caaf7da9fda1b84"
+  },
+  {
+   "key": "bins4-sample10000-support0.05-lift0.05",
+   "title": "Bins 4, support 0.05, lift 0.05",
+   "config": {
+    "bins": 4,
+    "sample": 10000,
+    "support": 0.05,
+    "lift": 0.05
+   },
+   "q": 0.11670876117919837,
+   "q_display": "0.117",
+   "meets_target": true,
+   "claim_ids": [
+    "C2",
+    "C3",
+    "C5",
+    "C19",
+    "C20",
+    "C7",
+    "C17"
+   ],
+   "evidence_file": "results/extension/bins4-sample10000-support0.05-lift0.05.json",
+   "evidence_sha256": "e95503d2dc140847fca8940facb0572790159b07cccfadffccdfb769d788d5a6"
+  }
+ ],
+ "target_display": "0.10",
+ "median_display": "0.149",
+ "decision": "inconclusive: some rule sets below the 0.10 share",
+ "data_sha256": "7845516a3e6b8866f6f9066f850724b1168bb0a9590e18841f3f44bf93181f5e"
+}

@@ -1,0 +1,124 @@
+{
+ "paper": {
+  "title": "SHARQ: Explainability Framework for Association Rules on Relational Data",
+  "version": "arXiv 2412.18522v1",
+  "url": "https://arxiv.org/abs/2412.18522v1",
+  "pdf_sha256": "affe12e496655f9707f7f84e89f621ae936f57b736ff097755e5af2ad6532d85"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction (with Tables 1 to 3 and the contributions list)",
+  "2 SHARQ Model and Problem Definition (2.1 Model and definitions, 2.2 The SHARQ formula, number of coalitions)",
+  "3 Efficient SHARQ Algorithms (opening, 3.1 Improved formula SHARQ*, proposition and proof, 3.2 single element algorithm and cost analysis)",
+  "5 Experimental Evaluation (opening paragraph)",
+  "5.1 Experimental Setup and Evaluation Set (with Table 5)",
+  "5.2 Single Element SHARQ* Analysis (with Figure 4)",
+  "7 Conclusions"
+ ],
+ "sections_skimmed": [
+  "3.3 Multi-element SHARQ* (Algorithm 2)",
+  "4 Explainability use cases (Figures 2 and 3)",
+  "5.3 Multi-element vs sequential SHARQ* (Figure 5)",
+  "5.4 Approximations and alternative approaches (Table 6)",
+  "5.5 Alternative notions of rule interestingness (Figure 6)",
+  "6 Related work",
+  "References"
+ ],
+ "pages_total": 15,
+ "pages_read": 10,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  9,
+  10,
+  11,
+  13
+ ],
+ "pages_skimmed": 5,
+ "pages_skimmed_list": [
+  7,
+  8,
+  12,
+  14,
+  15
+ ],
+ "figures_total": 6,
+ "tables_total": 6,
+ "figures_inspected": [
+  "Figure 4 (a) to (d), page 11, rendered as an image at 220 dpi; bar labels read from the image",
+  "Table 5, page 10, read from the LaTeX source",
+  "Tables 2 and 3, page 2, read from the LaTeX source (running example)"
+ ],
+ "code": {
+  "repo": "https://github.com/analysis-bots/SHARQ",
+  "commit": "3b454880473a0a39a412e961e72f143d13afc0db",
+  "license": "none (no LICENSE file); private use only",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 40
+   },
+   {
+    "path": "src/SharqUtils.py",
+    "lines": 137
+   },
+   {
+    "path": "src/RulesUtils.py",
+    "lines": 221
+   },
+   {
+    "path": "src/DatasetAdjustments.py",
+    "lines": 160
+   },
+   {
+    "path": "src/Sharq.py",
+    "lines": 60
+   },
+   {
+    "path": "src/Utilities.py",
+    "lines": 64
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "example_notebook.ipynb",
+   "reason": "notebook driver for the use cases; not on the coalition path"
+  },
+  {
+   "path": "Datasets/isolet_spotify.zip",
+   "reason": "datasets outside the Adult-only run"
+  },
+  {
+   "path": "Datasets/adult.csv",
+   "reason": "copy inside an unlicensed repository; the official UCI file will be used"
+  },
+  {
+   "path": "src/Sharq.py lines 61 to 115",
+   "reason": "normalized scores and top or bottom display helpers"
+  },
+  {
+   "path": "src/Utilities.py lines 71 to 120",
+   "reason": "plotting and display helpers"
+  },
+  {
+   "path": "src/DatasetAdjustments.py lines 161 to 216",
+   "reason": "custom Adult binning used only by the single example rule set, and the Spotify and Flights adjustments"
+  }
+ ],
+ "open_questions": [
+  "The displayed SHARQ and SHARQ* formulas divide by |E|, while the worked example divides by 6! (|E|!). Which is intended?",
+  "The released code computes Shapley weights for coalition sizes of 3 or more with a Stirling approximation (e = 2.71, pi = 3.14, floor) in sterling() of src/SharqUtils.py. How far are its scores from the exact formula, for example on Table 3?",
+  "The released code keeps only rules with lift at least 1 + threshold; the paper's footnote inverts lifts of 1 or less before thresholding. How many rules does this drop on Adult?",
+  "The instance count differs across sections: 45 (abstract, introduction, Section 5 opening), 66 (Section 3.1) and 67 (Section 5.1 and 5.3). Section 5.2 reports 1531 executions.",
+  "Adult-ACS naive average: 6.7M in the Section 5.2 text, 6.7K on the Figure 4a bar.",
+  "Per-element SHARQ* time: 6.8 seconds in the introduction, 6.6 seconds in Sections 3.1 and 5.2.",
+  "The repository has no script for the Figure 4 coalition counts and no Covid-19 or Adult-ACS data; per-instance configurations for the revised evaluation set are not listed.",
+  "The code infers coalition size with key.count('_') and the attribute with split('_')[0]. Column names have '_' replaced by '-', but a value that contains '_' would be miscounted. Does any Adult value contain '_'?"
+ ]
+}

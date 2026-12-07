@@ -1,0 +1,23 @@
+{
+ "label": "authored diagnostic",
+ "dev_slice": "bins4-sample10000-support0.2-lift0.05",
+ "dev_removed_share": 0.25634206219312605,
+ "dev_removed_share_per_element_min_max": [
+  0.18902439024390238,
+  0.37545126353790614
+ ],
+ "dev_naive_above_c_star": "14 of 14",
+ "dev_ratio_naive_to_c_star": 6.009819967266775,
+ "one_sided_95_lower_bound_if_all_n_pass": {
+  "3": 0.3684031498640387,
+  "4": 0.4728708045015879,
+  "5": 0.5492802716530588,
+  "6": 0.6069622310029172,
+  "7": 0.6518363448688391,
+  "8": 0.6876560219336321,
+  "9": 0.7168711644368865,
+  "10": 0.7411344491069477
+ },
+ "precision_floor": 0.6,
+ "smallest_cohort_clearing_floor": 6
+}

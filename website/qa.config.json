@@ -1,0 +1,142 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "sharq-cmin-inspector"
+ ],
+ "steps": [
+  {
+   "name": "select the bins 3 rule set",
+   "actions": [
+    {
+     "click": "input[data-case=\"bins3-sample10000-support0.05-lift0.05\"]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#case-q",
+      "^0\\.0970$"
+     ]
+    },
+    {
+     "text": [
+      "#case-title",
+      "Bins 3"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "inspect its claim records",
+   "actions": [
+    {
+     "click": "#app details.evidence-box > summary"
+    }
+   ],
+   "expect": [
+    {
+     "count": [
+      "#app .evidence > li",
+      8
+     ]
+    },
+    {
+     "text": [
+      "#app .evidence",
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "compare with lift 0.2",
+   "actions": [
+    {
+     "select": [
+      "#compare",
+      "bins4-sample10000-support0.05-lift0.2"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#compare-line",
+      "Lift 0.2: q 0\\.313"
+     ]
+    },
+    {
+     "count": [
+      ".chart-row.is-compared",
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "keyboard: arrow to the next rule set",
+   "actions": [
+    {
+     "focus": "input[data-case=\"bins3-sample10000-support0.05-lift0.05\"]"
+    },
+    {
+     "press": "ArrowDown"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#case-title",
+      "Lift 0.2"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open methods and limits",
+   "actions": [
+    {
+     "click": "#methods > summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#methods h3"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "colorSchemes": [
+  "light",
+  "dark"
+ ],
+ "export": {
+  "trigger": "#export",
+  "before": [
+   {
+    "click": "input[data-case=\"bins4-sample10000-support0.15-lift0.05\"]"
+   }
+  ],
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "minTabStops": 8
+}

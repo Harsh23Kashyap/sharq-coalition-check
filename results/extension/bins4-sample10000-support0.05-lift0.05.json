@@ -1,0 +1,284 @@
+{
+ "label": "actual local execution",
+ "config": {
+  "bins": 4,
+  "sample": 10000,
+  "support": 0.05,
+  "lift": 0.05
+ },
+ "rows_after_prep": 9422,
+ "rules": 38854,
+ "itemsets": 3959,
+ "mean_rule_length": 5.949657692901631,
+ "summary": {
+  "elements": 32,
+  "mean_naive": 298944.0,
+  "mean_c_star": 3019.0,
+  "mean_c_min": 2666.65625,
+  "ratio_naive_to_c_star": 99.02086783703213,
+  "ratio_c_star_to_c_min": 1.1321294223805562,
+  "elements_naive_above_c_star": 32,
+  "max_relative_score_difference": 2.7755575615628914e-17
+ },
+ "seconds_scoring_c_star": 0.2764623749535531,
+ "seconds_scoring_c_min": 0.2038825829513371,
+ "per_element": [
+  {
+   "element": "age_(16.927, 35.25]",
+   "naive": 311040,
+   "c_star": 2956,
+   "c_min": 2624,
+   "sharq_star": 0.417838499533705,
+   "sharq_min": 0.417838499533705
+  },
+  {
+   "element": "age_(35.25, 53.5]",
+   "naive": 311040,
+   "c_star": 2956,
+   "c_min": 2624,
+   "sharq_star": 0.04262863173995356,
+   "sharq_min": 0.04262863173995356
+  },
+  {
+   "element": "age_(53.5, 71.75]",
+   "naive": 311040,
+   "c_star": 2956,
+   "c_min": 2624,
+   "sharq_star": -0.16613396238368575,
+   "sharq_min": -0.16613396238368575
+  },
+  {
+   "element": "capital-gain_(-99.999, 24999.75]",
+   "naive": 622080,
+   "c_star": 2443,
+   "c_min": 2013,
+   "sharq_star": 0.0008934508959304342,
+   "sharq_min": 0.0008934508959304342
+  },
+  {
+   "element": "capital-loss_(-2.824, 706.0]",
+   "naive": 622080,
+   "c_star": 2532,
+   "c_min": 2113,
+   "sharq_star": -0.002307925229162344,
+   "sharq_min": -0.002307925229162344
+  },
+  {
+   "element": "education-num_(12.25, 16.0]",
+   "naive": 311040,
+   "c_star": 2784,
+   "c_min": 2532,
+   "sharq_star": 0.0411320487023969,
+   "sharq_min": 0.0411320487023969
+  },
+  {
+   "element": "education-num_(4.75, 8.5]",
+   "naive": 311040,
+   "c_star": 2784,
+   "c_min": 2532,
+   "sharq_star": -0.12388786241711612,
+   "sharq_min": -0.12388786241711612
+  },
+  {
+   "element": "education-num_(8.5, 12.25]",
+   "naive": 311040,
+   "c_star": 2784,
+   "c_min": 2532,
+   "sharq_star": 0.4667102466516727,
+   "sharq_min": 0.4667102466516727
+  },
+  {
+   "element": "hours-per-week_(0.902, 25.5]",
+   "naive": 311040,
+   "c_star": 2730,
+   "c_min": 2469,
+   "sharq_star": -0.12401726195700226,
+   "sharq_min": -0.12401726195700226
+  },
+  {
+   "element": "hours-per-week_(25.5, 50.0]",
+   "naive": 311040,
+   "c_star": 2730,
+   "c_min": 2469,
+   "sharq_star": 0.24417210575664988,
+   "sharq_min": 0.24417210575664988
+  },
+  {
+   "element": "hours-per-week_(50.0, 74.5]",
+   "naive": 311040,
+   "c_star": 2730,
+   "c_min": 2469,
+   "sharq_star": -0.1182630902625608,
+   "sharq_min": -0.1182630902625608
+  },
+  {
+   "element": "income_<=50K",
+   "naive": 414720,
+   "c_star": 2530,
+   "c_min": 2366,
+   "sharq_star": 0.6945969777245511,
+   "sharq_min": 0.6945969777245511
+  },
+  {
+   "element": "income_>50K",
+   "naive": 414720,
+   "c_star": 2530,
+   "c_min": 2366,
+   "sharq_star": 0.17685218258721114,
+   "sharq_min": 0.17685218258721114
+  },
+  {
+   "element": "occupation_Adm-clerical",
+   "naive": 138240,
+   "c_star": 3887,
+   "c_min": 3353,
+   "sharq_star": 0.0018495180823915644,
+   "sharq_min": 0.001849518082391574
+  },
+  {
+   "element": "occupation_Craft-repair",
+   "naive": 138240,
+   "c_star": 3887,
+   "c_min": 3353,
+   "sharq_star": 0.0515302651310302,
+   "sharq_min": 0.05153026513103019
+  },
+  {
+   "element": "occupation_Exec-managerial",
+   "naive": 138240,
+   "c_star": 3887,
+   "c_min": 3353,
+   "sharq_star": -0.06088297187941442,
+   "sharq_min": -0.060882971879414424
+  },
+  {
+   "element": "occupation_Machine-op-inspct",
+   "naive": 138240,
+   "c_star": 3887,
+   "c_min": 3353,
+   "sharq_star": -0.1328758736944936,
+   "sharq_min": -0.13287587369449358
+  },
+  {
+   "element": "occupation_Other-service",
+   "naive": 138240,
+   "c_star": 3887,
+   "c_min": 3353,
+   "sharq_star": -0.02614549325286929,
+   "sharq_min": -0.02614549325286928
+  },
+  {
+   "element": "occupation_Prof-specialty",
+   "naive": 138240,
+   "c_star": 3887,
+   "c_min": 3353,
+   "sharq_star": -0.14632796059993447,
+   "sharq_min": -0.14632796059993447
+  },
+  {
+   "element": "occupation_Sales",
+   "naive": 138240,
+   "c_star": 3887,
+   "c_min": 3353,
+   "sharq_star": -0.07162925203043922,
+   "sharq_min": -0.07162925203043922
+  },
+  {
+   "element": "occupation_Transport-moving",
+   "naive": 138240,
+   "c_star": 3887,
+   "c_min": 3353,
+   "sharq_star": -0.20752467268182603,
+   "sharq_min": -0.207524672681826
+  },
+  {
+   "element": "race_Black",
+   "naive": 414720,
+   "c_star": 2653,
+   "c_min": 2357,
+   "sharq_star": -0.15919722892942667,
+   "sharq_min": -0.15919722892942667
+  },
+  {
+   "element": "race_White",
+   "naive": 414720,
+   "c_star": 2653,
+   "c_min": 2357,
+   "sharq_star": 0.29679895884281493,
+   "sharq_min": 0.29679895884281493
+  },
+  {
+   "element": "relationship_Husband",
+   "naive": 248832,
+   "c_star": 2702,
+   "c_min": 2421,
+   "sharq_star": 0.4373458136003991,
+   "sharq_min": 0.4373458136003991
+  },
+  {
+   "element": "relationship_Not-in-family",
+   "naive": 248832,
+   "c_star": 2702,
+   "c_min": 2421,
+   "sharq_star": -0.03663330608923537,
+   "sharq_min": -0.03663330608923537
+  },
+  {
+   "element": "relationship_Own-child",
+   "naive": 248832,
+   "c_star": 2702,
+   "c_min": 2421,
+   "sharq_star": 0.0379586877428104,
+   "sharq_min": 0.0379586877428104
+  },
+  {
+   "element": "relationship_Unmarried",
+   "naive": 248832,
+   "c_star": 2702,
+   "c_min": 2421,
+   "sharq_star": -0.020927770464767178,
+   "sharq_min": -0.020927770464767178
+  },
+  {
+   "element": "sex_Female",
+   "naive": 414720,
+   "c_star": 2661,
+   "c_min": 2406,
+   "sharq_star": 0.21677856096925935,
+   "sharq_min": 0.21677856096925935
+  },
+  {
+   "element": "sex_Male",
+   "naive": 414720,
+   "c_star": 2661,
+   "c_min": 2406,
+   "sharq_star": 0.4102645112030375,
+   "sharq_min": 0.4102645112030375
+  },
+  {
+   "element": "workclass_Local-gov",
+   "naive": 311040,
+   "c_star": 2877,
+   "c_min": 2522,
+   "sharq_star": -0.27469990413081197,
+   "sharq_min": -0.27469990413081197
+  },
+  {
+   "element": "workclass_Private",
+   "naive": 311040,
+   "c_star": 2877,
+   "c_min": 2522,
+   "sharq_star": 0.28398448040205065,
+   "sharq_min": 0.28398448040205065
+  },
+  {
+   "element": "workclass_Self-emp-not-inc",
+   "naive": 311040,
+   "c_star": 2877,
+   "c_min": 2522,
+   "sharq_star": -0.17439293769301298,
+   "sharq_min": -0.17439293769301298
+  }
+ ],
+ "seconds_total": 6.13
+}

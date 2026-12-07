@@ -1,0 +1,153 @@
+{
+ "label": "actual local execution",
+ "config": {
+  "bins": 4,
+  "sample": 10000,
+  "support": 0.2,
+  "lift": 0.05
+ },
+ "rows_after_prep": 9422,
+ "columns": [
+  "age",
+  "workclass",
+  "education-num",
+  "occupation",
+  "relationship",
+  "race",
+  "sex",
+  "capital-gain",
+  "capital-loss",
+  "hours-per-week",
+  "income"
+ ],
+ "rules": 2690,
+ "itemsets": 337,
+ "mean_rule_length": 5.082899628252788,
+ "summary": {
+  "elements": 14,
+  "mean_naive": 2098.285714285714,
+  "mean_c_star": 349.14285714285717,
+  "mean_c_min": 259.64285714285717,
+  "ratio_naive_to_c_star": 6.009819967266775,
+  "ratio_c_star_to_c_min": 1.3447042640990372,
+  "elements_naive_above_c_star": 14,
+  "max_relative_score_difference": 8.660066418707231e-16
+ },
+ "full_enumeration_checked_elements": 14,
+ "full_enumeration_max_relative_difference": 1.3228321780332529e-15,
+ "per_element": [
+  {
+   "element": "age_(16.927, 35.25]",
+   "naive": 1728,
+   "c_star": 385,
+   "c_min": 293,
+   "sharq_star": 0.9634256978683395,
+   "sharq_min": 0.9634256978683395
+  },
+  {
+   "element": "age_(35.25, 53.5]",
+   "naive": 1728,
+   "c_star": 385,
+   "c_min": 293,
+   "sharq_star": -0.9793022380966402,
+   "sharq_min": -0.9793022380966399
+  },
+  {
+   "element": "capital-gain_(-99.999, 24999.75]",
+   "naive": 2592,
+   "c_star": 277,
+   "c_min": 173,
+   "sharq_star": 0.08576076034226394,
+   "sharq_min": 0.08576076034226394
+  },
+  {
+   "element": "capital-loss_(-2.824, 706.0]",
+   "naive": 2592,
+   "c_star": 290,
+   "c_min": 186,
+   "sharq_star": -0.012452937842866,
+   "sharq_min": -0.012452937842866
+  },
+  {
+   "element": "education-num_(8.5, 12.25]",
+   "naive": 2592,
+   "c_star": 380,
+   "c_min": 280,
+   "sharq_star": 1.0720947045816653,
+   "sharq_min": 1.0720947045816656
+  },
+  {
+   "element": "hours-per-week_(25.5, 50.0]",
+   "naive": 2592,
+   "c_star": 339,
+   "c_min": 242,
+   "sharq_star": 0.06218770830533762,
+   "sharq_min": 0.062187708305337694
+  },
+  {
+   "element": "income_<=50K",
+   "naive": 1728,
+   "c_star": 328,
+   "c_min": 266,
+   "sharq_star": 2.5640057961377387,
+   "sharq_min": 2.564005796137741
+  },
+  {
+   "element": "income_>50K",
+   "naive": 1728,
+   "c_star": 328,
+   "c_min": 266,
+   "sharq_star": -0.7331444267347127,
+   "sharq_min": -0.7331444267347125
+  },
+  {
+   "element": "race_White",
+   "naive": 2592,
+   "c_star": 314,
+   "c_min": 220,
+   "sharq_star": 0.6159462724072784,
+   "sharq_min": 0.6159462724072785
+  },
+  {
+   "element": "relationship_Husband",
+   "naive": 1728,
+   "c_star": 448,
+   "c_min": 333,
+   "sharq_star": 0.6258870230619723,
+   "sharq_min": 0.6258870230619724
+  },
+  {
+   "element": "relationship_Not-in-family",
+   "naive": 1728,
+   "c_star": 448,
+   "c_min": 333,
+   "sharq_star": -1.1749882262360156,
+   "sharq_min": -1.1749882262360156
+  },
+  {
+   "element": "sex_Female",
+   "naive": 1728,
+   "c_star": 313,
+   "c_min": 249,
+   "sharq_star": -0.5524433113643066,
+   "sharq_min": -0.5524433113643066
+  },
+  {
+   "element": "sex_Male",
+   "naive": 1728,
+   "c_star": 313,
+   "c_min": 249,
+   "sharq_star": 0.7597224425488175,
+   "sharq_min": 0.7597224425488172
+  },
+  {
+   "element": "workclass_Private",
+   "naive": 2592,
+   "c_star": 340,
+   "c_min": 252,
+   "sharq_star": 0.7357915917167908,
+   "sharq_min": 0.7357915917167901
+  }
+ ],
+ "seconds": 1.02
+}

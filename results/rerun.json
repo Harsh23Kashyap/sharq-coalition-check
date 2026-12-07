@@ -1,0 +1,54 @@
+{
+ "label": "clean rerun",
+ "environment": "the locked environment/.venv built from environment/uv.lock (no new build); python -B -s with PYTHONDONTWRITEBYTECODE=1 and PYTHONPYCACHEPREFIX set to an empty directory, so no bytecode was read from or written to __pycache__; sealed files copied unchanged into private/rerun-1 (prt check-seal PASS there before the run)",
+ "directory": "private/rerun-1",
+ "commands": [
+  "for i in 0 1 2 3 4 5: cd <repo>/toolkit && python3 -B -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=<new>/nopyc PRT_TOOLKIT=<repo>/toolkit ADULT_DIR=<adult> <pkg>/environment/.venv/bin/python -B -s <new>/scripts/with_receipt.py <new>/results/extension/receipt-$i.json.gz <adult>/adult.data <adult>/adult.test -- <pkg>/environment/.venv/bin/python -B -s <new>/scripts/run_extension.py $i",
+  "cd <repo>/toolkit && python3 -B -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=<new>/nopyc PRT_TOOLKIT=<repo>/toolkit ADULT_DIR=<adult> <pkg>/environment/.venv/bin/python -B -s <new>/scripts/analyze_extension.py",
+  "python3 -B validate/compare_rerun.py"
+ ],
+ "paths": {
+  "<repo>": "professor-research root",
+  "<pkg>": "this package directory",
+  "<new>": "<pkg>/private/rerun-1",
+  "<adult>": "<repo>/cache/datasets/uci-adult"
+ },
+ "methods_and_controls": "C_min scoring (method) and SHARQ* over C* (control) for all 6 cohort rule sets, then the summary and decision",
+ "compared": [
+  "results/extension/bins3-sample10000-support0.05-lift0.05.json",
+  "results/extension/bins4-sample10000-support0.05-lift0.05.json",
+  "results/extension/bins4-sample10000-support0.05-lift0.2.json",
+  "results/extension/bins4-sample10000-support0.1-lift0.05.json",
+  "results/extension/bins4-sample10000-support0.15-lift0.05.json",
+  "results/extension/bins4-sample2000-support0.05-lift0.05.json",
+  "results/extension/progress.jsonl",
+  "results/extension-summary.json",
+  "results/extension/receipt-0.json.gz (exit code, input hashes)",
+  "results/extension/receipt-1.json.gz (exit code, input hashes)",
+  "results/extension/receipt-2.json.gz (exit code, input hashes)",
+  "results/extension/receipt-3.json.gz (exit code, input hashes)",
+  "results/extension/receipt-4.json.gz (exit code, input hashes)",
+  "results/extension/receipt-5.json.gz (exit code, input hashes)"
+ ],
+ "excluded_fields": [
+  "seconds",
+  "seconds_scoring_c_min",
+  "seconds_scoring_c_star",
+  "seconds_total"
+ ],
+ "tolerances": {
+  "counts, labels, config, element names, means, ratios, q, decision": "exact",
+  "sharq_star, sharq_min": "relative 1e-9",
+  "max_relative_score_difference": "absolute 1e-9"
+ },
+ "fields_compared": 1132,
+ "scores_compared": 328,
+ "scores_bit_identical": 10,
+ "timing_fields_excluded": 24,
+ "matched": true,
+ "differences": [],
+ "not_rerun": [
+  "the baseline development slice (scripts/run_baseline.py, outside the seal)",
+  "the 4 held-out configurations (unrun by PROTOCOL.md)"
+ ]
+}

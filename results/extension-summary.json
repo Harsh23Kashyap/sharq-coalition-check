@@ -1,0 +1,22 @@
+{
+ "removed_share_per_rule_set": {
+  "bins4-sample10000-support0.15-lift0.05": 0.19261656478484968,
+  "bins4-sample10000-support0.1-lift0.05": 0.1667656726466279,
+  "bins4-sample2000-support0.05-lift0.05": 0.130370085435478,
+  "bins3-sample10000-support0.05-lift0.05": 0.09697105119420035,
+  "bins4-sample10000-support0.05-lift0.2": 0.31348768403503413,
+  "bins4-sample10000-support0.05-lift0.05": 0.11670876117919837
+ },
+ "median_removed_share": 0.14856787904105295,
+ "max_relative_score_difference": 1.8208167901375307e-16,
+ "mechanism_check_lift_0.2_above_lift_0.05": true,
+ "naive_above_c_star_all_elements": true,
+ "naive_to_c_star_ratio_at_least_10_where_21_plus_elements": {
+  "bins4-sample10000-support0.1-lift0.05": true,
+  "bins4-sample2000-support0.05-lift0.05": true,
+  "bins3-sample10000-support0.05-lift0.05": true,
+  "bins4-sample10000-support0.05-lift0.2": true,
+  "bins4-sample10000-support0.05-lift0.05": true
+ },
+ "decision": "inconclusive: some rule sets below the 0.10 share"
+}

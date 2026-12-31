@@ -1,5 +1,7 @@
 # A smaller coalition set for SHARQ, tested on UCI Adult
 
+[Study website](https://harsh23kashyap.github.io/sharq-coalition-check/)
+
 An independent study of "SHARQ: Explainability Framework for Association Rules on Relational Data" (Hadar Ben-Efraim, Susan B. Davidson, Amit Somech; arXiv 2412.18522v1, SIGMOD 2025). We reimplemented the paper's exact coalition set, checked it against the released outputs, then tested one smaller coalition set on UCI Adult.
 
 ## Question
